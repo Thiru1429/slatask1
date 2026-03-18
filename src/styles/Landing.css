@@ -1,0 +1,323 @@
+.landing {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ─── Hero ────────────────────────────────────────────────────── */
+.landing-hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4rem;
+  padding: 8rem 6rem 6rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.hero-title {
+  line-height: 1.1;
+}
+
+.hero-sub {
+  margin-top: 1.25rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--clr-border);
+}
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  font-family: var(--font-display);
+}
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--clr-text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+
+/* ─── 3D Room Visual ─────────────────────────────────────────── */
+.hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.room3d-container {
+  position: relative;
+  width: 500px;
+  height: 420px;
+}
+
+.room3d {
+  position: relative;
+  width: 420px;
+  height: 340px;
+  transform-style: preserve-3d;
+  transform: rotateX(15deg) rotateY(0deg);
+  margin: 40px auto 0;
+}
+
+.room3d-floor {
+  position: absolute;
+  bottom: 0;
+  left: 40px;
+  right: 40px;
+  height: 180px;
+  background: linear-gradient(135deg, #8B6F4E 0%, #6b4c2a 50%, #8B6F4E 100%);
+  transform: rotateX(60deg) translateZ(0px);
+  transform-origin: bottom;
+  border-radius: 4px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+
+/* Hardwood lines on floor */
+.room3d-floor::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 30px,
+    rgba(0,0,0,0.15) 30px,
+    rgba(0,0,0,0.15) 31px
+  );
+  border-radius: 4px;
+}
+
+.room3d-wall-left {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  width: 200px;
+  height: 250px;
+  background: linear-gradient(135deg, #e8e0d5 0%, #d4c8b5 100%);
+  clip-path: polygon(0 0, 100% 20%, 100% 100%, 0 100%);
+  border-radius: 2px;
+}
+
+.room3d-wall-right {
+  position: absolute;
+  top: 30px;
+  right: 20px;
+  width: 220px;
+  height: 250px;
+  background: linear-gradient(135deg, #ddd5c8 0%, #c8bdb0 100%);
+  clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Furniture silhouettes */
+.room3d-sofa {
+  position: absolute;
+  bottom: 60px;
+  left: 70px;
+  width: 160px;
+  height: 60px;
+  background: linear-gradient(135deg, #c4956a, #a07040);
+  border-radius: 8px 8px 4px 4px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+.room3d-sofa::before {
+  content: '';
+  position: absolute;
+  top: -25px;
+  left: 0;
+  right: 0;
+  height: 28px;
+  background: linear-gradient(135deg, #d4a57a, #b07848);
+  border-radius: 8px 8px 0 0;
+}
+
+.room3d-table {
+  position: absolute;
+  bottom: 56px;
+  left: 180px;
+  width: 80px;
+  height: 35px;
+  background: linear-gradient(135deg, #f0ebe0, #ddd5c0);
+  border-radius: 50%;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+}
+
+.room3d-plant {
+  position: absolute;
+  bottom: 55px;
+  right: 80px;
+  width: 40px;
+  height: 80px;
+  background: linear-gradient(180deg, #4a7c4e, #3a5c3e);
+  border-radius: 50% 50% 20% 20%;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.room3d-plant::before {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 10px;
+  width: 20px;
+  height: 14px;
+  background: #5a3a1a;
+  border-radius: 4px;
+}
+
+.room3d-lamp {
+  position: absolute;
+  bottom: 56px;
+  right: 130px;
+  width: 24px;
+  height: 90px;
+  background: linear-gradient(180deg, #c9a96e, #a07840);
+  border-radius: 2px;
+}
+.room3d-lamp::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -16px;
+  width: 56px;
+  height: 30px;
+  background: rgba(255,220,100,0.15);
+  border-radius: 50%;
+  filter: blur(8px);
+}
+
+.room3d-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 200px;
+  background: radial-gradient(ellipse, rgba(201,169,110,0.12), transparent 70%);
+  pointer-events: none;
+}
+
+/* ─── Floating chips ─────────────────────────────────────────── */
+.floating-chip {
+  position: absolute;
+  background: var(--clr-surface2);
+  border: 1px solid var(--clr-border2);
+  border-radius: 100px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--clr-text);
+  box-shadow: var(--shadow-md);
+  white-space: nowrap;
+  backdrop-filter: blur(12px);
+}
+.chip-1 { top: 20px; left: -20px; }
+.chip-2 { top: 80px; right: -10px; }
+.chip-3 { bottom: 40px; right: 20px; }
+
+/* ─── Features ───────────────────────────────────────────────── */
+.landing-features {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6rem 4rem;
+}
+
+.features-header {
+  margin-bottom: 3rem;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.feature-card {
+  padding: 2rem;
+  transition: var(--transition);
+  cursor: default;
+}
+
+.feature-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+.feature-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.feature-desc {
+  font-size: 0.875rem;
+  color: var(--clr-text-2);
+  line-height: 1.65;
+}
+
+/* ─── Quote ──────────────────────────────────────────────────── */
+.landing-quote {
+  text-align: center;
+  padding: 5rem 2rem;
+  background: linear-gradient(180deg, transparent, rgba(201,169,110,0.03), transparent);
+  border-top: 1px solid var(--clr-border);
+  border-bottom: 1px solid var(--clr-border);
+}
+.landing-quote blockquote {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.5vw, 2rem);
+  font-style: italic;
+  color: var(--clr-text-2);
+  line-height: 1.6;
+}
+.quote-mark {
+  font-size: 2em;
+  color: var(--clr-gold);
+  opacity: 0.5;
+  vertical-align: -0.2em;
+  line-height: 0;
+  margin: 0 0.2em;
+}
+.landing-quote cite {
+  display: block;
+  margin-top: 1.2rem;
+  font-size: 0.8rem;
+  font-family: var(--font-body);
+  color: var(--clr-text-3);
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .landing-hero {
+    grid-template-columns: 1fr;
+    padding: 6rem 2rem 4rem;
+    text-align: center;
+  }
+  .hero-stats { justify-content: center; }
+  .hero-actions { justify-content: center; }
+  .hero-visual { display: none; }
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .section-sub { margin: 0 auto; }
+  .divider { margin: 1.5rem auto; }
+}
+@media (max-width: 600px) {
+  .landing-features { padding: 4rem 1.5rem; }
+  .features-grid { grid-template-columns: 1fr; }
+  .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+}

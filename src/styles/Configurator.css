@@ -1,0 +1,162 @@
+.configurator-layout {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--clr-bg);
+}
+
+/* ─── Header ───────────────────────────────────────────────────── */
+.config-header {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  z-index: var(--z-header);
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.room-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  margin: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--clr-surface2);
+  border: 1px solid var(--clr-border);
+  color: var(--clr-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.icon-btn:hover {
+  background: var(--clr-border2);
+  color: var(--clr-gold);
+}
+
+.divider-v {
+  width: 1px;
+  height: 24px;
+  background: var(--clr-border2);
+  margin: 0 0.5rem;
+}
+
+/* ─── Workspace ────────────────────────────────────────────────── */
+.config-workspace {
+  display: flex;
+  flex: 1;
+  height: calc(100vh - 64px);
+  position: relative;
+}
+
+.workspace-sidebar {
+  width: 360px;
+  height: 100%;
+  background: var(--clr-surface);
+  border-right: 1px solid var(--clr-border);
+  display: flex;
+  flex-direction: column;
+  z-index: var(--z-sidebar);
+}
+
+/* ─── Canvas Area ──────────────────────────────────────────────── */
+.workspace-canvas {
+  flex: 1;
+  position: relative;
+  background: radial-gradient(circle at center, #1a1a24 0%, var(--clr-bg) 100%);
+}
+
+.floating-budget {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: var(--z-canvas);
+}
+
+/* ─── AI Flyout ────────────────────────────────────────────────── */
+.ai-flyout {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  width: 320px;
+  padding: 1.5rem;
+  z-index: var(--z-canvas);
+}
+
+.flyout-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: var(--clr-text-3);
+  font-size: 1.5rem;
+  cursor: pointer;
+  line-height: 1;
+}
+.close-btn:hover { color: var(--clr-text); }
+
+.ai-flyout h4 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.ai-flyout p {
+  font-size: 0.85rem;
+  color: var(--clr-text-2);
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+.ai-flyout p strong {
+  color: var(--clr-text);
+  font-weight: 500;
+}
+
+.flyout-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.flyout-tags .tag {
+  background: var(--clr-surface2);
+  border: 1px solid var(--clr-border);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: var(--clr-accent2);
+}
+
+@media (max-width: 900px) {
+  .config-workspace { flex-direction: column-reverse; }
+  .workspace-sidebar { width: 100%; height: 50vh; border-right: none; border-top: 1px solid var(--clr-border); }
+  .workspace-canvas { height: 50vh; }
+  .ai-flyout { display: none; }
+}
